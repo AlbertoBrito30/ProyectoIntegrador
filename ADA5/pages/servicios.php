@@ -1,4 +1,5 @@
 <?php
+require_once(dirname(__FILE__) ."/../config/conectionDB.php");
 $accion = $_POST['accion'] ?? '';
 
 $id = (int) ($_POST['id_servicio'] ?? 0);
@@ -8,19 +9,9 @@ $precio = (float) ($_POST['precio'] ?? 0);
 $activo = (int) ($_POST['activo'] ?? 1);
 $nuevo_estado = (int) ($_POST['nuevo_estado'] ?? 0);
 
-function consulta(string $consulta, string $tipos ,mixed ...$params ): void {
-    global $conection;
-    $stmt = $conection->prepare($consulta);
-    $stmt->bind_param($tipos, ...$params);
-    $stmt->execute();
-    $stmt->close();
-    header("Location: index.php?page=servicios");
-    exit;
-}
-
 switch ($accion){
     case 'crear_servicio':
-        consulta(
+        consultaYVolver(
             'INSERT INTO servicios (servicio, duracion, precio, activo) VALUES (?, ?, ?, 1)',
             'ssd',
             $servicio, $duracion, $precio
@@ -28,7 +19,7 @@ switch ($accion){
         break;
 
     case 'editar_servicio':
-        consulta(
+        consultaYVolver(
             "UPDATE servicios SET servicio = ?, duracion = ?, precio = ?, activo = ? WHERE id_servicio = ?",
             "ssdii",
             $servicio, $duracion, $precio, $activo, $id
@@ -36,7 +27,7 @@ switch ($accion){
         break;
 
     case "cambiar_estado_servicio":
-        consulta(
+        consultaYVolver(
             "UPDATE servicios SET activo = ? WHERE id_servicio = ?",
             "ii",
             $nuevo_estado, $id
