@@ -1,8 +1,7 @@
 <?php
+require_once(dirname(__FILE__) ."/../config/conectionDB.php");
 $accion = $_POST['accion'] ?? '';
 
-//AGREGAR PACIENTE
-if ($accion === 'crear_paciente') {
     $id_usuario = $_SESSION['id_usuario'] ?? null;
     $nombre = trim($_POST['nombre'] ?? '');
     $edad = trim($_POST['edad'] ?? '');
@@ -12,37 +11,27 @@ if ($accion === 'crear_paciente') {
     $diagnostico = trim($_POST['diagnostico'] ?? '');
     $nombre_dueno = trim($_POST['nombre_dueno'] ?? '');
     $telefono_dueno = trim($_POST['telefono_dueno'] ?? '');
-
-    $stmt = $conection->prepare("INSERT INTO pacientes (id_usuario, nombre, edad, especie, raza, peso, diagnostico, nombre_dueno, telefono_dueno) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("issssdsss", $id_usuario, $nombre, $edad, $especie, $raza, $peso, $diagnostico, $nombre_dueno, $telefono_dueno);
-    $stmt->execute();
-}
-
-//EDITAR PACIENTE
-if ($accion === 'editar_paciente') {
     $id = (int) ($_POST['id_paciente'] ?? 0);
-    $nombre = trim($_POST['nombre'] ?? '');
-    $edad = trim($_POST['edad'] ?? '');
-    $especie = trim($_POST['especie'] ?? '');
-    $raza = trim($_POST['raza'] ?? '');
-    $peso = (float) ($_POST['peso'] ?? 0);
-    $diagnostico = trim($_POST['diagnostico'] ?? '');
-    $nombre_dueno = trim($_POST['nombre_dueno'] ?? '');
-    $telefono_dueno = trim($_POST['telefono_dueno'] ?? '');
+    
+    switch ($accion) {
+        case 'crear_paciente':
+            consulta("INSERT INTO pacientes (id_usuario, nombre, edad, especie, raza, peso, diagnostico, nombre_dueno, telefono_dueno) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "issssdsss",
+            $id_usuario, $nombre, $edad, $especie, $raza, $peso, $diagnostico, $nombre_dueno, $telefono_dueno
+            );
+            break;
 
-    $stmt = $conection->prepare("UPDATE pacientes SET nombre = ?, edad = ?, especie = ?, raza = ?, peso = ?, diagnostico = ?, nombre_dueno = ?, telefono_dueno = ? WHERE id_paciente = ?");
-    $stmt->bind_param("ssssdsssi", $nombre, $edad, $especie, $raza, $peso, $diagnostico, $nombre_dueno, $telefono_dueno, $id);
-    $stmt->execute();
-}
+        case 'editar_paciente':
+            consulta("UPDATE pacientes SET nombre = ?, edad = ?, especie = ?, raza = ?, peso = ?, diagnostico = ?, nombre_dueno = ?, telefono_dueno = ? WHERE id_paciente = ?",
+            "ssssdsssi",
+            $nombre, $edad, $especie, $raza, $peso, $diagnostico, $nombre_dueno, $telefono_dueno, $id
+            );
+            break;
 
-//ELIMINAR PACIENTE
-if ($accion === 'eliminar_paciente') {
-    $id = (int) ($_POST['id_paciente'] ?? 0);
-
-    $stmt = $conection->prepare("UPDATE pacientes SET activo = 0 WHERE id_paciente = ?");
-    $stmt->bind_param("i", $id);
-    $stmt->execute();
-}
+        case 'eliminar_paciente':
+            consulta("UPDATE pacientes SET activo = 0 WHERE id_paciente = ?", "i", $id);
+            break;
+    }
 
 $resultado = $conection->query("SELECT id_paciente, nombre, edad, especie, raza, peso, diagnostico, nombre_dueno, telefono_dueno FROM pacientes WHERE activo = 1");
 ?>
