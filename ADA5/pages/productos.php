@@ -1,39 +1,33 @@
 <?php
+require_once(dirname(__FILE__) ."/../config/conectionDB.php");
 $accion = $_POST['accion'] ?? '';
 
-//AGREGAR PRODUCTO
-if ($accion === 'crear_producto') {
     $codigo = trim($_POST['id_codigo_de_barras'] ?? '');
     $producto = trim($_POST['producto'] ?? '');
     $precio = (float) ($_POST['precio'] ?? 0);
     $stock = (int) ($_POST['stock'] ?? 0);
-
-    $stmt = $conection->prepare("INSERT INTO productos (id_codigo_de_barras, producto, precio, stock) VALUES (?, ?, ?, ?)");
-    $stmt->bind_param("ssdi", $codigo, $producto, $precio, $stock);
-    $stmt->execute();
-}
-
-//EDITAR PRODUCTO
-if ($accion === 'editar_producto') {
-    $id = (int) ($_POST['id_producto'] ?? 0);
-    $codigo = trim($_POST['id_codigo_de_barras'] ?? '');
-    $producto = trim($_POST['producto'] ?? '');
-    $precio = (float) ($_POST['precio'] ?? 0);
-    $stock = (int) ($_POST['stock'] ?? 0);
-
-    $stmt = $conection->prepare("UPDATE productos SET id_codigo_de_barras = ?, producto = ?, precio = ?, stock = ? WHERE id_producto = ?");
-    $stmt->bind_param("ssdii", $codigo, $producto, $precio, $stock, $id);
-    $stmt->execute();
-}
-
-//ELIMINAR PRODUCTO
-if ($accion === 'eliminar_producto') {
     $id = (int) ($_POST['id_producto'] ?? 0);
 
-    $stmt = $conection->prepare("UPDATE productos SET activo = 0 WHERE id_producto = ?");
-    $stmt->bind_param("i", $id);
-    $stmt->execute();
-}
+    switch ($accion) {
+        case 'crear_producto':
+            consulta("INSERT INTO productos (id_codigo_de_barras, producto, precio, stock) VALUES (?, ?, ?, ?)",
+            "ssdii",
+            $codigo, $producto, $precio, $stock
+            );
+            break;
+        case 'editar_producto':
+            consulta("UPDATE productos SET id_codigo_de_barras = ?, producto = ?, precio = ?, stock = ? WHERE id_producto = ?",
+            "ssdii",
+            $codigo, $producto, $precio, $stock, $id
+            );
+            break;
+        case 'eliminar_producto':
+            consulta("UPDATE productos SET activo = 0 WHERE id_producto = ?",
+            "i",
+            $id
+            );
+            break;
+    }
 
 $resultado = $conection->query("SELECT id_producto, producto, precio, stock, id_codigo_de_barras FROM productos WHERE activo = 1");
 ?>
