@@ -4,6 +4,8 @@ Este documento explica cómo utilizar las funciones principales del sistema web 
 
 ## 1. Acceso y navegación
 
+Puedes acceder a la aplicación en línea desde: **http://letsgovet.rf.gd/?i=1** (o en servidor local mediante XAMPP).
+
 En la parte superior de todas las pantallas se muestra el logotipo de la clínica, el estado de la sesión actual y el menú de navegación con cinco secciones:
 
 - **Inicio:** Pantalla principal con la presentación del sistema.
