@@ -1,11 +1,12 @@
 # Let's go vet
 
-Aplicación web para la gestión interna de una clínica veterinaria,
-desarrollada con PHP, HTML, CSS y MySQL/MariaDB.
+Aplicación web para la gestión interna de una clínica veterinaria, desarrollada con PHP, HTML, CSS y MySQL/MariaDB.
 
-El sistema permite administrar servicios, productos, pacientes y
-facturación, mediante operaciones CRUD, autenticación de usuarios
-y manejo de sesiones.
+El sistema permite administrar servicios, productos, pacientes y facturación, mediante operaciones CRUD, autenticación de usuarios y manejo de sesiones.
+
+## Aplicación desplegada
+
+- **URL en línea (InfinityFree):** http://letsgovet.rf.gd/?i=1
 
 ## Integrantes
 
@@ -17,14 +18,14 @@ y manejo de sesiones.
 - PHP 8
 - HTML5 y CSS3
 - MySQL/MariaDB
-- Apache (XAMPP)
+- Apache (XAMPP) / InfinityFree
 
-## Instalación
+## Instalación local
 
 1. Instalar XAMPP e iniciar Apache y MySQL.
 2. Copiar el proyecto dentro de `htdocs`.
-3. Importar `config/lets_go_vet.sql` desde phpMyAdmin.
-4. Revisar la configuración de conexión en `config/conectionDB.php`.
+3. Importar `ADA5/config/lets_go_vet.sql` desde phpMyAdmin.
+4. Revisar la configuración de conexión en `ADA5/config/conectionDB.php`.
 5. Abrir el proyecto desde el navegador.
 
 ## Acceso de prueba
